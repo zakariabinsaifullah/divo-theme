@@ -1,0 +1,255 @@
+.wp-block-divonex-navigation {
+    .divonex-menu {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: stretch;
+        justify-content: var(--nav-align, 'flex-start');
+    }
+
+    .divonex-menu li {
+        list-style: none;
+        position: relative;
+
+        .sub-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            transition: all 0.2s;
+            z-index: 999;
+            padding: 0;
+            margin: 0;
+            min-width: 230px;
+            background: var(--divonex-dropdown-bg, #000);
+            opacity: 0;
+            transform: translateY(10px);
+            visibility: hidden;
+
+            a {
+                display: block;
+                color: var(--divonex-dropdown-text-color, #b4b4b4);
+
+                &:hover {
+                    color: var(--divonex-dropdown-text-hover-color, #fff);
+                }
+            }
+
+            li {
+                border-bottom: 1px solid var(--divonex-dropdown-menu-separator, #333);
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+        }
+
+        &:hover {
+            .sub-menu {
+                opacity: 1;
+                transform: translateY(0);
+                visibility: visible;
+            }
+        }
+    }
+
+    .divonex-menu li a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 24px;
+        min-height: 32px; /* Match logo height if possible */
+        text-decoration: none;
+        color: var(--divonex-nav-text-color, var(--wp--preset--color--contrast));
+        background: var(--divonex-nav-bg-color);
+        transition: all 0.2s;
+        font-size: var(--wp--preset--font-size--base);
+
+        &:hover {
+            background: var(--divonex-nav-bg-hover-color);
+            color: var(--divonex-nav-text-hover-color, var(--wp--preset--color--accent-3));
+        }
+    }
+
+    .mobile-bars {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        
+        svg {
+            fill: var(--divonex-bars-color, #ffffff);
+            rect {
+                fill: var(--divonex-bars-color, #ffffff);
+            }
+        }
+    }
+
+    .mobile-navigation {
+        justify-content: var(--nav-align, 'flex-start');
+    }
+
+    // Mobile offcanvas menu
+    .divonex-mobile {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        min-width: 300px;
+        background: var(--divonex-overlay-color, rgba(0, 0, 0, 0.95));
+        z-index: 99999;
+        padding: 25px;
+
+        // Animation defaults
+        opacity: 0;
+        transform: translateX(100%);
+        pointer-events: none;
+        transition:
+            transform 0.4s ease,
+            opacity 0.4s ease;
+
+        &.is-active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        &.left {
+            left: 0;
+            right: auto;
+
+            // change animation
+            transform: translateX(-100%);
+
+            &.is-active {
+                opacity: 1;
+                transform: translateX(0);
+                pointer-events: auto;
+            }
+        }
+
+        .sub-menu {
+            position: relative !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) !important;
+            background: transparent !important;
+            margin-left: 15px !important;
+            min-width: auto !important;
+            li {
+                border-bottom: none !important;
+            }
+        }
+    }
+
+    .divonex-menu.divonex-mobile-menu {
+        flex-direction: column;
+
+        &.divonex-mobile-menu {
+            a {
+                display: block;
+                color: var(--divonex-mobile-text-color, #b4b4b4);
+                background: var(--divonex-mobile-bg-color);
+
+                &:hover {
+                    background: var(--divonex-mobile-bg-hover-color);
+                    color: var(--divonex-mobile-text-hover-color, var(--wp--preset--color--base));
+                }
+            }
+        }
+    }
+
+    .close-btn {
+        text-align: right;
+        margin-bottom: 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: flex-end;
+        
+        svg {
+            width: 30px;
+            height: 30px;
+            
+            path {
+                stroke: var(--divonex-close-color, #ffffff);
+                stroke-width: 2px;
+            }
+        }
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    // Default: no-stack - Desktop always visible, Mobile never visible
+    .desktop-navigation.no-stack {
+        display: block !important;
+    }
+    .mobile-navigation.no-stack {
+        display: none !important;
+    }
+
+    // Always stack - Desktop never visible, Mobile always visible
+    .desktop-navigation.always {
+        display: none !important;
+    }
+    .mobile-navigation.always {
+        display: flex !important;
+    }
+
+    // Tablet stack - Hide desktop and show mobile on tablet and below
+    .desktop-navigation.tablet {
+        display: block; // Show on desktop by default
+    }
+    .mobile-navigation.tablet {
+        display: none; // Hide on desktop by default
+    }
+
+    // Mobile stack - Hide desktop and show mobile on mobile only
+    .desktop-navigation.mobile {
+        display: block; // Show on desktop and tablet by default
+    }
+    .mobile-navigation.mobile {
+        display: none; // Hide on desktop and tablet by default
+    }
+}
+
+// Tablet breakpoint (768px to 1024px)
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .wp-block-divonex-navigation {
+        // For tablet stack option
+        .desktop-navigation.tablet {
+            display: none !important;
+        }
+        .mobile-navigation.tablet {
+            display: flex !important;
+        }
+
+        // For mobile stack option - still show desktop on tablet
+        .desktop-navigation.mobile {
+            display: block !important;
+        }
+        .mobile-navigation.mobile {
+            display: none !important;
+        }
+
+        // no-stack and always remain the same as their base rules
+    }
+}
+
+// Mobile breakpoint (below 768px)
+@media screen and (max-width: 767px) {
+    .wp-block-divonex-navigation {
+        // For tablet and mobile stack options
+        .desktop-navigation.tablet,
+        .desktop-navigation.mobile {
+            display: none !important;
+        }
+        .mobile-navigation.tablet,
+        .mobile-navigation.mobile {
+            display: flex !important;
+        }
+
+        // no-stack and always remain the same as their base rules
+    }
+}

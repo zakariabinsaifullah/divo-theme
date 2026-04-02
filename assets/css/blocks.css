@@ -1,0 +1,65 @@
+/* Divonex Block Styles */
+
+/* Paragraph: Custom Text */
+.is-style-custom-text {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* Button: Linked */
+.is-style-linked .wp-block-button__link {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid currentColor !important;
+    padding: 0 0 4px 0 !important;
+    border-radius: 0 !important;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.is-style-linked .wp-block-button__link:hover {
+    background: transparent !important;
+    color: var(--wp--preset--color--zanthous) !important;
+    border-bottom-color: var(--wp--preset--color--zanthous) !important;
+    opacity: 0.8;
+}
+
+/* List: Checkmark */
+ul.is-style-checkmark-list {
+    list-style-type: "\2713";
+}
+
+ul.is-style-checkmark-list li {
+    padding-inline-start: 1ch;
+}
+
+
+/* Group: Dotted Pattern */
+.is-style-dotted-pattern {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px) !important;
+    background-size: 18px 18px !important;
+}
+
+.is-style-custom-button-underline .wp-block-button__link:hover,
+.custom-button-underline .wp-block-button__link:hover {
+    color: var(--wp--preset--color--zanthous) !important;
+    border-bottom-color: var(--wp--preset--color--zanthous) !important;
+    opacity: 1;
+}
+
+/* Sticky Header in Editor (Standard WordPress Block Editor) */
+.is-position-sticky,
+.wp-block-template-part-header,
+header.wp-block-group.is-position-sticky,
+.wp-block[data-type="core/template-part"] {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+}
+
+/* Ensure parents allow sticky to work in editor */
+.block-editor-block-list__layout,
+.editor-styles-wrapper,
+.wp-block-group {
+    overflow: visible !important;
+}

@@ -1,0 +1,31 @@
+a {
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 0.1em;
+}
+
+p.divonex-note {
+    font-style: italic;
+    color: #a7a7a7;
+}
+
+/* Linked Button Hover in Editor */
+.is-style-linked .wp-block-button__link:hover {
+    color: var(--wp--preset--color--zanthous) !important;
+    border-bottom-color: var(--wp--preset--color--zanthous) !important;
+    background: transparent !important;
+}
+/* Sticky Header in Editor */
+.is-position-sticky,
+.wp-block-template-part-header,
+header.wp-block-template-part-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    background-color: var(--wp--preset--color--oxford) !important;
+    width: 100%;
+}
+
+/* Ensure editor content doesn't jump */
+.editor-styles-wrapper {
+    padding-top: 0 !important;
+}
